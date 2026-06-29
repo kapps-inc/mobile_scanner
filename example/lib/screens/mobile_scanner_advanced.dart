@@ -388,6 +388,17 @@ class _MobileScannerAdvancedState extends State<MobileScannerAdvanced> {
                     errorBuilder: (context, error) {
                       return ScannerErrorWidget(error: error);
                     },
+                    // Shown while the camera is still initializing, instead of
+                    // the default black box. This is the period where the
+                    // camera is warming up (e.g. right after a reboot).
+                    placeholderBuilder: (context) {
+                      return const ColoredBox(
+                        color: Colors.black,
+                        child: Center(
+                          child: CircularProgressIndicator(color: Colors.white),
+                        ),
+                      );
+                    },
                     fit: boxFit,
                   ),
                   if (useBarcodeOverlay)
